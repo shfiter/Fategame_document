@@ -35,8 +35,8 @@
 
       msg.innerText = "驗證中...";
       
-      // 動態組合檔名，例如輸入 5486 就會去檢查 admin_5486.pdf
-      const targetFile = 'admin_' + pwd + '.pdf';
+      // 【修改的地方】：將前綴改為 Fategame_admin_
+      const targetFile = 'Fategame_admin_' + pwd + '.pdf';
 
       try {
         // 發送 HEAD 請求偷偷確認檔案存不存在 (不會真的把檔案載下來)
