@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理員專屬手冊</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding-top: 20vh; background-color: #f4f6f8; }
+    .box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 80%; max-width: 350px; margin: auto; }
+    input { padding: 12px; font-size: 16px; margin: 15px 0; width: 80%; border: 1px solid #ccc; border-radius: 5px; text-align: center; }
+    button { padding: 12px 20px; font-size: 16px; cursor: pointer; background-color: #0078D4; color: white; border: none; border-radius: 5px; width: 90%; }
+    #msg { color: #D13438; margin-top: 15px; min-height: 20px; font-weight: bold;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🔒 管理員專屬手冊</h2>
+    <p>請輸入存取密碼</p>
+    <!-- 設定 pattern="\d*" 可以讓手機版自動跳出數字鍵盤 -->
+    <input type="password" id="pwd" placeholder="輸入4碼數字" pattern="\d*" maxlength="4">
+    <br>
+    <button onclick="verifyPassword()">驗證並下載</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    async function verifyPassword() {
+      const pwd = document.getElementById('pwd').value;
+      const msg = document.getElementById('msg');
+      
+      if(!pwd) {
+        msg.innerText = "請輸入密碼";
+        return;
+      }
+
+      msg.innerText = "驗證中...";
+      
+      // 動態組合檔名，例如輸入 5486 就會去檢查 admin_5486.pdf
+      const targetFile = 'admin_' + pwd + '.pdf';
+
+      try {
+        // 發送 HEAD 請求偷偷確認檔案存不存在 (不會真的把檔案載下來)
+        const response = await fetch(targetFile, { method: 'HEAD' });
+        
+        if (response.ok) {
+          // 檔案存在 (密碼正確)，直接跳轉到該 PDF
+          window.location.href = targetFile;
+        } else {
+          // 檔案不存在 (密碼錯誤)
+          msg.innerText = "密碼錯誤，請重新輸入";
+          document.getElementById('pwd').value = '';
+        }
+      } catch (error) {
+        msg.innerText = "網路錯誤，請稍後再試";
+      }
+    }
+  </script>
+</body>
+</html>
